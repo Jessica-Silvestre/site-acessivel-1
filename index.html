@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Clientes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+<main>
+  <header>
+    <h1 id="titulo">Cadastro de Clientes</h1>
+  </header>
+
+  <section aria-labelledby="titulo">
+
+    <div class="acessibilidade" aria-label="Controles de acessibilidade">
+      <button onclick="aumentarFonte()" aria-label="Aumentar fonte">A+</button>
+      <button onclick="diminuirFonte()" aria-label="Diminuir fonte">A-</button>
+      <button onclick="alternarContraste()" aria-label="Alternar contraste">Contraste</button>
+    </div>
+
+    <form aria-labelledby="titulo" aria-describedby="descricao-formulario">
+      
+      <p id="descricao-formulario">
+        Preencha os dados abaixo para realizar o cadastro do cliente.
+      </p>
+
+      <fieldset>
+        <legend>Dados pessoais</legend>
+
+        <label for="nome">Nome completo</label>
+        <input 
+          type="text" 
+          id="nome" 
+          name="nome"
+          required 
+          aria-required="true"
+        >
+
+        <label for="nascimento">Data de nascimento</label>
+        <input 
+          type="date" 
+          id="nascimento" 
+          name="nascimento"
+          required 
+          aria-required="true"
+        >
+
+        <label for="telefone">Telefone</label>
+        <input 
+          type="tel" 
+          id="telefone" 
+          name="telefone"
+          placeholder="(00) 00000-0000"
+          required 
+          aria-required="true"
+        >
+
+      </fieldset>
+
+      <button type="submit">Cadastrar</button>
+
+      <!--mensagens acessíveis -->
+      <div aria-live="polite" id="mensagem"></div>
+
+    </form>
+  </section>
+</main>
+
+<script>
+  function aumentarFonte() {
+    let size = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-size'));
+    document.documentElement.style.setProperty('--font-size', (size + 3) + 'px');
+  }
+
+  function diminuirFonte() {
+    let size = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-size'));
+    document.documentElement.style.setProperty('--font-size', (size - 3) + 'px');
+  }
+
+  function alternarContraste() {
+    document.body.classList.toggle('alto-contraste');
+  }
+</script>
+
+</body>
+</html>
