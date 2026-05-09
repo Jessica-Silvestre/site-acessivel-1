@@ -1,93 +1,174 @@
-<!DOCTYPE <html lang="pt-BR"> 
-  <head> <meta charset="UTF-8"> 
-    <title>Cadastro de Clientes</title>
-     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-     <link rel="stylesheet" href="style.css"/> 
-    </head> 
-    <body>
-      <main>
-         <header> 
-          <h1 id="titulo">Cadastro de Clientes</h1> 
-  </header> 
-  <section aria-labelledby="titulo"> 
-    <div class="acessibilidade" aria-label="Controles de acessibilidade">
-       <button onclick="aumentarFonte()" aria-label="Aumentar fonte">A+</button> 
-       <button onclick="diminuirFonte()" aria-label="Diminuir fonte">A-</button> 
-       <button onclick="alternarContraste()" aria-label="Alternar contraste">Contraste</button> 
-      </div> <form aria-labelledby="titulo" aria-describedby="descricao-formulario"> 
-  <p id="descricao-formulario"> Preencha os dados abaixo para realizar o cadastro do cliente. </p> 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Clientes – Apps de TI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <!-- DADOS PESSOAIS --> 
-   <fieldset> <legend>Dados pessoais</legend> 
-    <label for="nome">Nome</label> 
-    <input type="text" id="nome" name="nome" required>
-     <label for="sobrenome">Sobrenome</label> 
-     <input type="text" id="sobrenome" name="sobrenome" required>
-      <label for="nascimento">Data de nascimento</label>
-       <input type="date" id="nascimento" name="nascimento" required> 
-       
-       <!--OPÇÃO DE ESCOLHA DE SEXO--> 
-       
-<legend>Sexo</legend> <div class="sexo-container"> <div class="sexo-opcoes"> 
-  <fieldset>
-<label for="feminino"> <input type="radio" id="feminino" name="sexo" value="feminino" required> Feminino </label>
- </fieldset> 
- <fieldset> 
-  <label for="masculino"> <input type="radio" id="masculino" name="sexo" value="masculino"> Masculino </label> 
-</fieldset> 
-<fieldset> 
-  <label for="outros"> <input type="radio" id="outros" name="sexo" value="outros"> Outros </label> 
-</fieldset>
- </div> </div>
- </fieldset>
  
- <!--OPÇÃO DE CONTATO -->
-  <label for="email">E-mail</label> <input type="email" id="email" name="email" required> 
-  <label for="telefone">Telefone</label> 
-  <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required >
- </fieldset> 
- 
- <!-- ENDEREÇO -->
+  <nav aria-label="Navegação principal">
+
   
- <fieldset> <legend>Endereço</legend> <label for="cep">CEP</label> 
-  <input type="text" id="cep" name="cep" required> <label for="rua">Rua</label> 
-  <input type="text" id="rua" name="rua" required> <label for="numero">Número</label> 
-  <input type="text" id="numero" name="numero" required> <label for="bairro">Bairro</label>
-   <input type="text" id="bairro" name="bairro" required> <label for="cidade">Cidade</label> 
-  <input type="text" id="cidade" name="cidade" required> <label for="estado">Estado</label>
-   <input type="text" id="estado" name="estado" required> <label for="complemento">Complemento</label>
-   <input type="text" id="complemento" name="complemento"> </fieldset> 
+    <div class="nav-esquerdo">
+      <div class="acessibilidade" aria-label="Controles de acessibilidade">
+        <button onclick="aumentarFonte()" aria-label="Aumentar fonte">A+</button>
+        <button onclick="diminuirFonte()" aria-label="Diminuir fonte">A−</button>
+        <button onclick="alternarContraste()" aria-label="Alternar contraste" aria-pressed="false">Contraste</button>
+      </div>
+      <a class="nav-link" href="tabela.html">📊 Tabela de Apps de TI</a>
+    </div>
+
    
-   <!-- MENSAGEM -->
-  
-   <fieldset> 
-  <legend>Mensagem</legend> <label for="mensagemTexto">Escreva sua mensagem</label>
- <textarea id="mensagemTexto" name="mensagemTexto" rows="4"></textarea>
- </fieldset> <button type="submit">Cadastrar</button>
+    <div class="nav-direito">
+      <img src="img logo .png" alt="Logo Fatec São Roque" class="nav-logo"
+           onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+      <span class="logo-text" id="logo-fallback" style="display:none;">FATEC</span>
+    </div>
+
+  </nav>
+
  
- <!-- mensagens acessíveis -->
-  
- <div aria-live="polite" id="mensagem"></div> 
-</form> 
-</section> 
-</main> 
-<script>
-function aumentarFonte() {
-  let tamanhoAtual = parseFloat(getComputedStyle(document.body).fontSize);
-  document.body.style.fontSize = (tamanhoAtual + 3) + "px";
-}
+  <main>
 
-function diminuirFonte() {
-  let tamanhoAtual = parseFloat(getComputedStyle(document.body).fontSize);
+    <h1 id="titulo">Cadastro para Análise de Apps de TI</h1>
 
-  if (tamanhoAtual > 10) { // limite mínimo
-    document.body.style.fontSize = (tamanhoAtual - 3) + "px";
-  }
-}
+    <form aria-labelledby="titulo" aria-describedby="descricao-formulario" novalidate>
 
-function alternarContraste() {
-  document.body.classList.toggle("alto-contraste");
-}
-</script>
+      <p id="descricao-formulario">
+        Preencha os dados abaixo para analisarmos as preferências dos Apps de TI
+        mais utilizados atualmente. Campos marcados com <strong>*</strong> são obrigatórios.
+      </p>
 
-<footer> <b>Jéssica Silvestre de Paula - RA: 2650832513013</b></footer>
+   
+      <fieldset>
+        <legend>Dados Pessoais</legend>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" autocomplete="given-name" required aria-required="true">
+          </div>
+          <div class="campo">
+            <label for="sobrenome">Sobrenome</label>
+            <input type="text" id="sobrenome" name="sobrenome" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nascimento">Data de nascimento</label>
+          <input type="date" id="nascimento" name="nascimento" autocomplete="bday">
+        </div>
+
+        <div class="campo">
+          <label>Sexo</label>
+          <div class="radio-grupo" role="radiogroup" aria-label="Sexo">
+            <label>
+              <input type="radio" name="sexo" value="feminino" id="feminino">
+              Feminino
+            </label>
+            <label>
+              <input type="radio" name="sexo" value="masculino" id="masculino">
+              Masculino
+            </label>
+            <label>
+              <input type="radio" name="sexo" value="outros" id="outros">
+              Outros
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+   
+      <fieldset>
+        <legend>Contato</legend>
+
+        <div class="campo">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" placeholder="exemplo@email.com">
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel">
+        </div>
+      </fieldset>
+
+      
+      <fieldset>
+        <legend>Endereço</legend>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" name="cep" placeholder="00000-000" autocomplete="postal-code">
+          </div>
+          <div class="campo">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" autocomplete="address-level2">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <input type="text" id="estado" name="estado" autocomplete="address-level1">
+        </div>
+      </fieldset>
+
+   
+      <fieldset>
+        <legend>Aplicativo Favorito *</legend>
+
+        <p>
+          Veja o resumo dos apps pelo link
+          <a class="link-tabela" href="tabela.html">Tabela de Aplicativos de TI</a>
+          e escolha sua opção favorita:
+        </p>
+
+        <div class="radio-grupo" role="radiogroup" aria-label="Escolha um aplicativo de TI" aria-required="true">
+          <label><input type="radio" name="AppTI" value="GitHub" id="GitHub" required> GitHub</label>
+          <label><input type="radio" name="AppTI" value="VisualCode" id="VisualCode"> Visual Studio Code</label>
+          <label><input type="radio" name="AppTI" value="IntelliJIDEA" id="IntelliJIDEA"> IntelliJ IDEA</label>
+          <label><input type="radio" name="AppTI" value="Figma" id="Figma"> Figma</label>
+          <label><input type="radio" name="AppTI" value="Slack" id="Slack"> Slack</label>
+          <label><input type="radio" name="AppTI" value="Eclipse" id="Eclipse"> Eclipse</label>
+          <label><input type="radio" name="AppTI" value="Python" id="Python"> Python</label>
+          <label><input type="radio" name="AppTI" value="Java" id="Java"> Java</label>
+          <label><input type="radio" name="AppTI" value="SQLServer" id="SQLServer"> SQL Server</label>
+          <label><input type="radio" name="AppTI" value="NodeJS" id="NodeJS"> Node.js</label>
+          <label><input type="radio" name="AppTI" value="AWS" id="AWS"> AWS</label>
+          <label><input type="radio" name="AppTI" value="SAP" id="SAP"> SAP</label>
+          <label><input type="radio" name="AppTI" value="React" id="React"> React</label>
+          <label><input type="radio" name="AppTI" value="DAX" id="DAX"> DAX</label>
+          <label><input type="radio" name="AppTI" value="Pascal" id="Pascal"> Pascal</label>
+        </div>
+      </fieldset>
+
+
+      <fieldset>
+        <legend>Mensagem</legend>
+        <div class="campo">
+          <label for="mensagemTexto">Escreva sua mensagem (opcional)</label>
+          <textarea id="mensagemTexto" name="mensagemTexto" rows="4" placeholder="Deixe um comentário ou sugestão..."></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn-submit">Cadastrar</button>
+
+      <!-- Mensagens de retorno acessíveis -->
+      <div aria-live="polite" aria-atomic="true" id="mensagem" tabindex="-1"></div>
+
+    </form>
+
+  </main>
+
+
+  <footer>
+    <b>Fatec São Roque – Aluna: Jéssica Silvestre de Paula – RA: 2650832513013</b>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

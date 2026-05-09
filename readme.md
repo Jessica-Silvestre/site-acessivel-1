@@ -8,3 +8,4 @@
 5 - botão de alteração de contraste
 6 - Adicionado informe de preenchimento obrigatório com java Script
 7 - Criação de Tabela com HTML Semantico para acessibilidade em Apps de leitura da Tabela
+

@@ -1,212 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabela Acessível Referente a Apps de Tecnologia </title>
-</head>
-<body>
-    
-  <style>
-    :root {
-      --cor-primaria: #0a66c2;
-      --cor-secundaria: #f4f6f8;
-      --cor-texto: #333;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: var(--cor-secundaria);
-      margin: 0;
-      padding: 20px;
-      color: var(--cor-texto);
-    }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    header h1 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #fff;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    caption {
-      padding: 10px;
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-
-    thead {
-      background-color: var(--cor-primaria);
-      color: white;
-    }
-
-    th, td {
-      padding: 12px;
-      border: 1px solid #ddd;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      scope: col;
-    }
-
-    tbody tr:nth-child(even) {
-      background-color: #f9f9f9;
-    }
-
-    tbody tr:hover {
-      background-color: #eef4ff;
-    }
-
-    tfoot {
-      background-color: #fafafa;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    /* Responsividade */
-    @media (max-width: 768px) {
-      table, thead, tbody, th, td, tr {
-        display: block;
-      }
-
-      thead {
-        display: none;
-      }
-
-      tr {
-        margin-bottom: 15px;
-        border: 1px solid #ddd;
-        padding: 10px;
-        background: white;
-      }
-
-      td {
-        border: none;
-        position: relative;
-        padding-left: 50%;
-      }
-
-      td::before {
-        position: absolute;
-        left: 10px;
-        top: 10px;
-        font-weight: bold;
-      }
-
-      td:nth-of-type(1)::before { content: "App"; }
-      td:nth-of-type(2)::before { content: "Início"; }
-      td:nth-of-type(3)::before { content: "Criador"; }
-      td:nth-of-type(4)::before { content: "Última atualização"; }
-      td:nth-of-type(5)::before { content: "Linguagem base"; }
-      td:nth-of-type(6)::before { content: "Finalidade"; }
-    }
-
-    footer{
-text-align: center;color: rgb(66, 61, 61);
-border: 30px, 2px solid #333; 
-margin: 30px;
-padding: 10px;
-background-color: white;
-clear: both;
-font-size: 12px;
-    }
-    
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabela de Apps de TI – Fatec São Roque</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<main>
-  <header>
+
+  <nav aria-label="Navegação principal">
+
+
+    <div class="nav-esquerdo">
+      <div class="acessibilidade" aria-label="Controles de acessibilidade">
+        <button onclick="aumentarFonte()" aria-label="Aumentar fonte">A+</button>
+        <button onclick="diminuirFonte()" aria-label="Diminuir fonte">A−</button>
+        <button onclick="alternarContraste()" aria-label="Alternar contraste" aria-pressed="false">Contraste</button>
+      </div>
+      <a class="nav-link" href="index.html">📋 Formulário de Cadastro</a>
+    </div>
+
+
+    <div class="nav-direito">
+      <img src="img logo .png" alt="Logo Fatec São Roque" class="nav-logo"
+           onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+      <span class="logo-text" id="logo-fallback" style="display:none;">FATEC</span>
+    </div>
+
+  </nav>
+
+
+  <main class="wide">
+
     <h1>Aplicativos Mais Utilizados na Tecnologia da Informação</h1>
-  </header>
 
-  <table>
-    <caption>Principais Ferramentas de TI</caption>
+    <p>
+      Conheça as principais ferramentas utilizadas na área de TI e volte ao
+      <a class="link-tabela" href="index.html">formulário de cadastro</a> para indicar o seu favorito.
+    </p>
 
-    <thead>
-      <tr>
-        <th>Aplicativo</th>
-        <th>Data de Criação</th>
-        <th>Criador(es)</th>
-        <th>Última Atualização</th>
-        <th>Linguagem Base</th>
-        <th>Finalidade</th>
-      </tr>
-    </thead>
+    <div class="table-wrapper">
+      <table>
+        <caption>Principais Ferramentas de TI</caption>
 
-    <tbody>
-      <tr>
-        <td>GitHub</td>
-        <td>2008</td>
-        <td>Tom Preston-Werner, Chris Wanstrath</td>
-        <td>2026</td>
-        <td>Ruby, JavaScript</td>
-        <td>Hospedagem de código e controle de versão (Git)</td>
-      </tr>
+        <thead>
+          <tr>
+            <th scope="col">Aplicativo</th>
+            <th scope="col">Data de Criação</th>
+            <th scope="col">Criador(es)</th>
+            <th scope="col">Última Atualização</th>
+            <th scope="col">Linguagem Base</th>
+            <th scope="col">Finalidade</th>
+          </tr>
+        </thead>
 
-      <tr>
-        <td>Visual Studio Code</td>
-        <td>2015</td>
-        <td>Microsoft</td>
-        <td>2026</td>
-        <td>TypeScript, JavaScript</td>
-        <td>Editor de código leve e extensível</td>
-      </tr>
+        <tbody>
+          <tr>
+            <td>GitHub</td>
+            <td>2008</td>
+            <td>Tom Preston-Werner, Chris Wanstrath</td>
+            <td>2026</td>
+            <td>Ruby, JavaScript</td>
+            <td>Hospedagem de código e controle de versão (Git)</td>
+          </tr>
+          <tr>
+            <td>Visual Studio Code</td>
+            <td>2015</td>
+            <td>Microsoft</td>
+            <td>2026</td>
+            <td>TypeScript, JavaScript</td>
+            <td>Editor de código leve e extensível</td>
+          </tr>
+          <tr>
+            <td>IntelliJ IDEA</td>
+            <td>2001</td>
+            <td>JetBrains</td>
+            <td>2026</td>
+            <td>Java, Kotlin</td>
+            <td>IDE avançada para desenvolvimento Java</td>
+          </tr>
+          <tr>
+            <td>Figma</td>
+            <td>2016</td>
+            <td>Dylan Field, Evan Wallace</td>
+            <td>2026</td>
+            <td>TypeScript, WebAssembly</td>
+            <td>Design de interfaces e prototipação</td>
+          </tr>
+          <tr>
+            <td>Slack</td>
+            <td>2013</td>
+            <td>Stewart Butterfield</td>
+            <td>2026</td>
+            <td>JavaScript</td>
+            <td>Comunicação e colaboração em equipe</td>
+          </tr>
+          <tr>
+            <td>Eclipse</td>
+            <td>2001</td>
+            <td>IBM</td>
+            <td>2026</td>
+            <td>Java</td>
+            <td>Desenvolvimento Java e plugins</td>
+          </tr>
+          <tr>
+            <td>Python</td>
+            <td>1991</td>
+            <td>Guido van Rossum</td>
+            <td>2026</td>
+            <td>C, Python</td>
+            <td>Programação geral, IA e automação</td>
+          </tr>
+          <tr>
+            <td>Java</td>
+            <td>1995</td>
+            <td>James Gosling (Sun Microsystems)</td>
+            <td>2026</td>
+            <td>Java</td>
+            <td>Desenvolvimento de sistemas e aplicações</td>
+          </tr>
+          <tr>
+            <td>SQL Server</td>
+            <td>1989</td>
+            <td>Microsoft</td>
+            <td>2026</td>
+            <td>C, C++</td>
+            <td>Banco de dados corporativo</td>
+          </tr>
+          <tr>
+            <td>Node.js</td>
+            <td>2009</td>
+            <td>Ryan Dahl</td>
+            <td>2026</td>
+            <td>JavaScript</td>
+            <td>Backend com JavaScript no servidor</td>
+          </tr>
+          <tr>
+            <td>AWS</td>
+            <td>2006</td>
+            <td>Amazon</td>
+            <td>2026</td>
+            <td>Diversas</td>
+            <td>Computação em nuvem (cloud computing)</td>
+          </tr>
+          <tr>
+            <td>SAP</td>
+            <td>1972</td>
+            <td>Hasso Plattner, Dietmar Hopp e outros</td>
+            <td>2026</td>
+            <td>ABAP, Java</td>
+            <td>Sistemas empresariais (ERP)</td>
+          </tr>
+          <tr>
+            <td>React</td>
+            <td>2013</td>
+            <td>Facebook (Meta)</td>
+            <td>2026</td>
+            <td>JavaScript</td>
+            <td>Desenvolvimento de interfaces web</td>
+          </tr>
+          <tr>
+            <td>DAX</td>
+            <td>2010</td>
+            <td>Microsoft</td>
+            <td>2026</td>
+            <td>DAX</td>
+            <td>Análise de dados no Power BI e Excel</td>
+          </tr>
+          <tr>
+            <td>Pascal</td>
+            <td>1970</td>
+            <td>Niklaus Wirth</td>
+            <td>2026</td>
+            <td>Pascal</td>
+            <td>Ensino e base para programação estruturada</td>
+          </tr>
+        </tbody>
 
-      <tr>
-        <td>Docker</td>
-        <td>2013</td>
-        <td>Solomon Hykes</td>
-        <td>2026</td>
-        <td>Go</td>
-        <td>Criação e gerenciamento de containers</td>
-      </tr>
+        <tfoot>
+          <tr>
+            <td colspan="6">Dados compilados para fins acadêmicos – Fatec São Roque, 2026.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
 
-      <tr>
-        <td>Figma</td>
-        <td>2016</td>
-        <td>Dylan Field, Evan Wallace</td>
-        <td>2026</td>
-        <td>TypeScript, WebAssembly</td>
-        <td>Design de interfaces e prototipação</td>
-      </tr>
+  </main>
 
-      <tr>
-        <td>Slack</td>
-        <td>2013</td>
-        <td>Stewart Butterfield</td>
-        <td>2026</td>
-        <td>JavaScript</td>
-        <td>Comunicação e colaboração em equipe</td>
-      </tr>
 
-      <tr>
-        <td>Postman</td>
-        <td>2014</td>
-        <td>Abhinav Asthana</td>
-        <td>2026</td>
-        <td>JavaScript (Electron)</td>
-        <td>Testes e desenvolvimento de APIs</td>
-      </tr>
-    </tbody>
+  <footer>
+    <b>Fatec São Roque – Aluna: Jéssica Silvestre de Paula – RA: 2650832513013</b>
+  </footer>
 
-   
-  </table>
-</main>
-
- <footer> <b>Jéssica Silvestre de Paula - RA: 2650832513013</b></footer>
-
+  <script src="script.js"></script>
 </body>
 </html>
